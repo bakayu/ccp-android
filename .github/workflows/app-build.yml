@@ -52,8 +52,11 @@ jobs:
         with:
           node-version: 22
       - run: npm ci
-      - name: Install Android SDK packages
-        run: sdkmanager 'platforms;android-36' 'build-tools;36.0.0' 'ndk;28.2.13676358'
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          cmdline-tools-version: '14742923'
+          packages: 'platform-tools platforms;android-36 build-tools;36.0.0 ndk;28.2.13676358'
       - name: Package test APK for ARM64 phones
         run: |
           export NDK_HOME="$ANDROID_HOME/ndk/28.2.13676358"
