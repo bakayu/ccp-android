@@ -115,6 +115,10 @@ jobs:
           cmdline-tools-version: '14742923'
           packages: 'platform-tools platforms;android-36 build-tools;36.0.0 ndk;28.2.13676358'
       - name: Build debug-signed APK
+        env:
+          CARGO_PROFILE_DEV_DEBUG: '0'
+          CARGO_PROFILE_DEV_OPT_LEVEL: s
+          CARGO_PROFILE_DEV_STRIP: symbols
         run: |
           export NDK_HOME="$ANDROID_HOME/ndk/28.2.13676358"
           npm run tauri -- android build --ci --debug --apk --target aarch64
