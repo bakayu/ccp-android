@@ -1,0 +1,66 @@
+name: Build cpp
+on: workflow_dispatch
+permissions:
+  contents: read
+
+jobs:
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            bundle: deb
+            artifact: "*.deb"
+          - os: windows-latest
+            bundle: nsis
+            artifact: "*.exe"
+          - os: macos-latest
+            bundle: dmg
+            artifact: "*.dmg"
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libssl-dev libdbus-1-dev
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run tauri -- build --ci --bundles ${{ matrix.bundle }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cpp-${{ runner.os }}
+          path: src-tauri/target/release/bundle/**/${{ matrix.artifact }}
+          if-no-files-found: error
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Install Android SDK packages
+        run: sdkmanager 'platforms;android-36' 'build-tools;36.0.0' 'ndk;28.2.13676358'
+      - name: Package test APK for ARM64 phones
+        run: |
+          export NDK_HOME="$ANDROID_HOME/ndk/28.2.13676358"
+          npm run tauri -- android build --ci --debug --apk --target aarch64
+          cp src-tauri/gen/android/app/build/outputs/apk/universal/debug/app-universal-debug.apk "$RUNNER_TEMP/cpp-android-arm64.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cpp-android-arm64
+          path: ${{ runner.temp }}/cpp-android-arm64.apk
+          if-no-files-found: error

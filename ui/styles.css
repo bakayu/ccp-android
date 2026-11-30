@@ -1,0 +1,23 @@
+:root { color-scheme: light; font: 16px/1.5 "Inter", system-ui, sans-serif; color: #162d28; background: #f4f6f0; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 29rem; margin: auto; padding: max(1.8rem, env(safe-area-inset-top)) 1.6rem max(1.5rem, env(safe-area-inset-bottom)); }
+header { display: flex; align-items: center; gap: .65rem; font-weight: 700; }
+.mark { background: #184d40; width: 2rem; height: 2rem; display: flex; align-items: end; justify-content: center; gap: 2px; border-radius: .6rem; padding: 7px; }
+.mark i { width: 4px; background: #cdee99; border-radius: 1px; height: 40%; }
+.mark i:nth-child(2) { height: 70%; }
+.mark i:last-child { height: 100%; }
+h1 { font-size: clamp(2rem, 8vw, 2.6rem); line-height: 1.1; letter-spacing: -.055em; margin: 2rem 0 1.5rem; }
+form, #sign-in { display: grid; }
+[hidden] { display: none !important; }
+label { font-weight: 600; margin-bottom: .25rem; }
+input { font: inherit; width: 100%; background: #fff; color: inherit; border: 1px solid #a4b4a9; border-radius: .6rem; padding: .65rem .8rem; }
+input + label { margin-top: .95rem; }
+button { font: inherit; font-weight: 650; cursor: pointer; border: none; border-radius: .6rem; min-height: 2.9rem; }
+.primary { margin-top: 1rem; color: white; background: #184d40; }
+#saved-username { margin: 0; }
+.secondary { background: transparent; color: #315c4d; text-decoration: underline; }
+:focus-visible { outline: 3px solid #438269; outline-offset: 2px; }
+:disabled { opacity: .65; cursor: wait; }
+#status { font-weight: 550; }
+#status.error { color: #8b352b; }
