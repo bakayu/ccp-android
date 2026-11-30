@@ -1,0 +1,9 @@
+{
+  "productName": "cpp-portal",
+  "bundle": {
+    "linux": {
+      "deb": { "desktopTemplate": "cpp.desktop" },
+      "rpm": { "desktopTemplate": "cpp.desktop" }
+    }
+  }
+}
